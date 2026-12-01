@@ -1,0 +1,25 @@
+{
+  "name": "aoc-2026",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "solve": "sh -c 'node src/day$(printf %02d \"$0\").ts'"
+  },
+  "dependencies": {
+    "@effect/platform-node": "^4.1.7",
+    "effect": "^4.1.7"
+  },
+  "devDependencies": {
+    "@effect/language-service": "^0.87.5",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.25.1",
+      "onFail": "download"
+    }
+  }
+}
