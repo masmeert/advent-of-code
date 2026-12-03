@@ -3,9 +3,9 @@ import { solve } from "./utils/solve.ts";
 
 const parse = flow(String.trim, String.split("\n"), Array.map(Number));
 
-const bySize = Order.mapInput(Order.Number, (group: ReadonlyArray<unknown>) => group.length);
+const bySize = Order.mapInput(Order.Number, (group: unknown[]) => group.length);
 
-const productOfFirst3 = (order: Order.Order<ReadonlyArray<number>>) =>
+const productOfFirst3 = (order: Order.Order<number[]>) =>
   flow(
     Array.groupBy((id: number) => `${id}`),
     Record.values,

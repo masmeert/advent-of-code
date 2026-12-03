@@ -13,7 +13,7 @@ const parse = flow(
 const distance = (from: number, to: number) =>
   ((to - from + COLORS.length - 1) % COLORS.length) + 1;
 
-const part1 = (program: ReadonlyArray<number>) =>
+const part1 = (program: number[]) =>
   Num.sumAll(Array.zipWith(Array.prepend(program, START), program, distance));
 
 const furthestFirst = Order.mapInput(Order.flip(Order.Number), (color: number) =>
