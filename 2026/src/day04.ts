@@ -1,7 +1,7 @@
 import { Array, flow, Number as Num, Option, pipe, Record, String } from "effect";
 import { solve } from "./utils/solve.ts";
 
-type Reading = readonly [position: number, color: string];
+type Reading = [position: number, color: string];
 
 const parse = flow(String.trim, String.split("\n"));
 
@@ -10,7 +10,7 @@ const isLegible = ([, color]: Reading) => color !== "?";
 const scan = (barcode: string): ReadonlyArray<Reading> =>
   pipe(
     String.split(barcode, ""),
-    Array.map((color, position) => [position, color] as const),
+    Array.map((color, position): Reading => [position, color]),
     Array.filter(isLegible),
   );
 
